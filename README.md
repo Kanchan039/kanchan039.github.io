@@ -1,5 +1,5 @@
 
-Welcome to my [personal website](https://kanchan039.github.io/Kanchan-portofolio) repository! This website showcases both my **academic** and **professional/industry** profiles. It allows visitors to explore my research and mathematical background, as well as my machine learning and data science projects.
+Welcome to my [personal website](https://kanchan039.github.io) repository! This website showcases both my **academic** and **professional/industry** profiles. It allows visitors to explore my research and mathematical background, as well as my machine learning and data science projects.
 
 ## 🌐 Website Overview
 
