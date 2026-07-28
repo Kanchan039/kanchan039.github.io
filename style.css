@@ -28,11 +28,12 @@ nav a {
     color: #ffdd57;
     text-decoration: none;
     font-weight: bold;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;;
 }
 
 nav a:hover {
-    color: #ffffff;
+    color: white;
+    text-decoration: underline;
 }
 
 main {
@@ -54,7 +55,11 @@ footer {
     border-top: 3px solid #ffdd57;
 }
 
-h1, h2 {
+h1 {
+    color: white;
+}
+
+h2 {
     color: #003366;
 }
 
@@ -66,4 +71,20 @@ section h2 {
     border-bottom: 2px solid #004080;
     padding-bottom: 0.5rem;
     margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    main {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
 }
