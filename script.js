@@ -1,7 +1,4 @@
 const root = document.documentElement;
-const save = v => { try { localStorage.setItem('theme', v); } catch {} };
-try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch {}
-
 // Interactive Vietoris-Rips complex
 const canvas = document.getElementById('complex'), ctx = canvas.getContext('2d');
 const slider = document.getElementById('radius'), stats = document.getElementById('stats');
@@ -10,7 +7,7 @@ const pts = Array.from({ length: 18 }, () => ({ x: Math.random(), y: Math.random
 const pos = p => [12 + p.x * (w - 24), 12 + p.y * (h - 24)];
 
 function draw() {
-  const css = getComputedStyle(root), r = +slider.value, P = pts.map(pos);
+  const css = getComputedStyle(canvas), r = +slider.value, P = pts.map(pos);
   const near = (i, j) => Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]) < r;
   const group = P.map((_, i) => i);
   const find = i => group[i] === i ? i : (group[i] = find(group[i]));
@@ -24,9 +21,9 @@ function draw() {
       for (let k = j + 1; k < P.length; k++)
         if (near(i, k) && near(j, k)) {
           tris++; path([i, j, k]);
-          ctx.fillStyle = css.getPropertyValue('--gold'); ctx.globalAlpha = 0.08; ctx.fill();
+          ctx.fillStyle = css.getPropertyValue('--gold'); ctx.globalAlpha = 0.25; ctx.fill();
         }
-      path([i, j]); ctx.globalAlpha = 0.45; ctx.strokeStyle = css.getPropertyValue('--accent'); ctx.stroke();
+      path([i, j]); ctx.globalAlpha = 0.7; ctx.strokeStyle = css.getPropertyValue('--accent'); ctx.stroke();
     }
   ctx.globalAlpha = 1; ctx.fillStyle = css.getPropertyValue('--accent');
   P.forEach(p => { ctx.beginPath(); ctx.arc(...p, 5, 0, 7); ctx.fill(); });
@@ -52,13 +49,6 @@ canvas.onpointermove = e => { if (drag) { Object.assign(drag, at(e)); draw(); } 
 canvas.onpointerup = canvas.onpointercancel = () => drag = null;
 slider.oninput = draw;
 addEventListener('resize', resize);
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
-
-document.getElementById('theme').onclick = () => {
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  save(root.dataset.theme = dark ? 'light' : 'dark'); draw();
-};
-
 // Experience filter
 const filters = document.querySelectorAll('[data-f]');
 filters.forEach(b => b.onclick = () => {
